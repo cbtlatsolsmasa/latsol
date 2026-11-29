@@ -16,7 +16,7 @@
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Container menyerupai layar smartphone + skala UI 110% ala Chrome */
+        /* Container menyerupai layar smartphone + skala UI 105% ala Chrome */
         .app-screen {
             background-color: #F7F7F7;
             min-height: 100vh;
@@ -27,12 +27,12 @@
             position: relative;
             overflow-x: hidden;
         }
-        .xambruy-scale-110 {
-            zoom: 1.1;
+        .xambruy-scale-105 {
+            zoom: 1.05;
         }
-        @supports not (zoom: 1.1) {
-            .xambruy-scale-110 {
-                font-size: 110%;
+        @supports not (zoom: 1.05) {
+            .xambruy-scale-105 {
+                font-size: 105%;
             }
         }
         /* Input garis bawah ala Android Material Design klasik */
@@ -191,7 +191,7 @@
     <!-- HALAMAN 1: XAMBRUY LAUNCHER                -->
     <!-- ========================================== -->
     <div id="xambruyScreen" class="app-screen flex flex-col">
-        <div class="xambruy-scale-110 px-6 pt-8 pb-10 flex flex-col flex-1">
+        <div class="xambruy-scale-105 px-6 pt-8 pb-10 flex flex-col flex-1">
             
             <!-- Header: Logo & Judul -->
             <header class="flex flex-col items-center text-center mb-7">
