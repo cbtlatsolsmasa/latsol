@@ -16,7 +16,7 @@
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Container menyerupai layar smartphone + skala UI 110% khusus halaman Xambruy */
+        /* Container menyerupai layar smartphone + skala UI 110% ala Chrome */
         .app-screen {
             background-color: #F7F7F7;
             min-height: 100vh;
@@ -26,7 +26,14 @@
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
             position: relative;
             overflow-x: hidden;
+        }
+        .xambruy-scale-110 {
             zoom: 1.1;
+        }
+        @supports not (zoom: 1.1) {
+            .xambruy-scale-110 {
+                font-size: 110%;
+            }
         }
         /* Input garis bawah ala Android Material Design klasik */
         .material-input {
@@ -167,7 +174,7 @@
             transform: scale(0.985);
         }
 
-        /* Overlay Frame Soal Fullscreen */
+        /* Overlay Frame Soal */
         .exam-frame-overlay {
             position: fixed;
             inset: 0;
@@ -183,219 +190,221 @@
     <!-- ========================================== -->
     <!-- HALAMAN 1: XAMBRUY LAUNCHER                -->
     <!-- ========================================== -->
-    <div id="xambruyScreen" class="app-screen px-6 pt-8 pb-10 flex flex-col">
-        
-        <!-- Header: Logo & Judul -->
-        <header class="flex flex-col items-center text-center mb-7">
-            <!-- Tempat Logo SMA Negeri 1 Kudus -->
-            <div class="w-24 h-24 mb-3 flex items-center justify-center">
-                <img 
-                    id="schoolLogo" 
-                    src="IMG_ace76940-1552-432c-8486-1f50a1edfa06.jpg" 
-                    alt="Logo SMA Negeri 1 Kudus" 
-                    class="w-full h-full object-contain"
-                    onerror="this.style.display='none'; document.getElementById('logoPlaceholder').classList.remove('hidden');"
-                />
-                <div id="logoPlaceholder" class="hidden w-full h-full border-2 border-dashed border-[#BDBDBD] rounded-lg flex flex-col items-center justify-center text-[11px] text-[#757575] p-2 bg-[#EFEFEF]">
-                    <span class="font-medium">Logo SMAN 1</span>
-                    <span>(Masukkan file)</span>
-                </div>
-            </div>
-
-            <h1 class="text-[21px] font-normal text-[#333333] tracking-tight leading-snug">
-                Latihan Soal CBT SMA Negeri 1 Kudus
-            </h1>
-            <p class="text-[13.5px] text-[#6E6E6E] mt-0.5">
-                Xambruy v1.0
-            </p>
-        </header>
-
-        <!-- Bagian 1: Alamat Server Pemantauan -->
-        <section class="mb-5">
-            <label for="serverInput" class="block text-[13.5px] text-[#333333] mb-1">
-                Alamat server pemantauan
-            </label>
-            <input 
-                type="text" 
-                id="serverInput" 
-                value="gaada sih" 
-                disabled 
-                class="material-input mb-3"
-                autocomplete="off"
-            />
+    <div id="xambruyScreen" class="app-screen flex flex-col">
+        <div class="xambruy-scale-110 px-6 pt-8 pb-10 flex flex-col flex-1">
             
-            <!-- Tombol Simpan & Ubah -->
-            <div class="grid grid-cols-2 gap-3 mb-2.5">
-                <button 
-                    id="btnSimpanServer" 
-                    type="button" 
-                    disabled 
-                    class="xambro-btn xambro-btn-disabled py-2.5 px-4 text-center"
-                >
-                    Simpan
-                </button>
-                <button 
-                    id="btnUbahServer" 
-                    type="button" 
-                    class="xambro-btn xambro-btn-active py-2.5 px-4 text-center"
-                >
-                    Ubah
-                </button>
-            </div>
-
-            <!-- Status Koneksi Server -->
-            <p id="serverStatusText" class="text-[12px] text-[#666666] leading-relaxed">
-                Tersambung ke server Xambruy di 
-            </p>
-        </section>
-
-        <!-- Bagian 2: Box Konfirmasi Instalasi -->
-        <section class="bg-[#EFEFEF] rounded-[4px] p-4 mb-6">
-            
-            <!-- Mode A: Form Input Manual Nama, NIS, dan Kelas -->
-            <div id="konfirmasiFormBox">
-                <div class="flex items-center justify-between mb-2">
-                    <span class="text-[13.5px] font-medium text-[#333333]">Konfirmasi Identitas Siswa</span>
-                    <span class="text-[11px] text-[#757575]">Isi data manual</span>
-                </div>
-                
-                <div class="space-y-2.5 mb-3.5">
-                    <div>
-                        <label for="inputNama" class="block text-[11.5px] text-[#555555]">Nama Lengkap</label>
-                        <input 
-                            type="text" 
-                            id="inputNama" 
-                            placeholder="Contoh: Jang Won-young" 
-                            class="material-input text-[14px]"
-                            autocomplete="off"
-                        />
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label for="inputNisKonfirmasi" class="block text-[11.5px] text-[#555555]">NIS</label>
-                            <input 
-                                type="text" 
-                                id="inputNisKonfirmasi" 
-                                placeholder="hiasan aja sih, isi trsrh" 
-                                class="material-input text-[14px]"
-                                autocomplete="off"
-                            />
-                        </div>
-                        <div>
-                            <label for="inputKelas" class="block text-[11.5px] text-[#555555]">Kelas</label>
-                            <input 
-                                type="text" 
-                                id="inputKelas" 
-                                placeholder="Contoh: XI F 29" 
-                                class="material-input text-[14px]"
-                                autocomplete="off"
-                            />
-                        </div>
+            <!-- Header: Logo & Judul -->
+            <header class="flex flex-col items-center text-center mb-7">
+                <!-- Tempat Logo SMA Negeri 1 Kudus -->
+                <div class="w-24 h-24 mb-3 flex items-center justify-center">
+                    <img 
+                        id="schoolLogo" 
+                        src="IMG_ace76940-1552-432c-8486-1f50a1edfa06.jpg" 
+                        alt="Logo SMA Negeri 1 Kudus" 
+                        class="w-full h-full object-contain"
+                        onerror="this.style.display='none'; document.getElementById('logoPlaceholder').classList.remove('hidden');"
+                    />
+                    <div id="logoPlaceholder" class="hidden w-full h-full border-2 border-dashed border-[#BDBDBD] rounded-lg flex flex-col items-center justify-center text-[11px] text-[#757575] p-2 bg-[#EFEFEF]">
+                        <span class="font-medium">Logo SMAN 1</span>
+                        <span>(Masukkan file)</span>
                     </div>
                 </div>
 
-                <!-- Pesan error validasi ringan -->
-                <p id="formErrorMsg" class="text-[12px] text-[#B71C1C] mb-2 hidden">
-                    Harap lengkapi Nama Lengkap dan Kelas terlebih dahulu.
+                <h1 class="text-[21px] font-normal text-[#333333] tracking-tight leading-snug">
+                    Latihan Soal CBT SMA Negeri 1 Kudus
+                </h1>
+                <p class="text-[13.5px] text-[#6E6E6E] mt-0.5">
+                    Xambruy v1.0
                 </p>
+            </header>
 
-                <button 
-                    id="btnKonfirmasiSubmit" 
-                    type="button" 
-                    class="xambro-btn xambro-btn-active w-full py-2.5 px-4 text-center font-normal"
-                >
-                    Konfirmasi instalasi
-                </button>
-            </div>
-
-            <!-- Mode B: Tampilan Terkonfirmasi -->
-            <div id="konfirmasiResultBox" class="hidden">
-                <div class="text-[13.5px] text-[#424242] leading-[1.45] mb-3.5">
-                    <div class="flex items-center gap-1.5 font-normal text-[#333333]">
-                        <span class="text-[15px] font-bold text-[#212121]">✓</span>
-                        <span>Instalasi terkonfirmasi</span>
-                    </div>
-                    <div id="confirmedIdentityText" class="uppercase text-[#4A4A4A] mt-0.5 break-words">
-                        <!-- Diisi otomatis dari input user -->
-                    </div>
+            <!-- Bagian 1: Alamat Server Pemantauan -->
+            <section class="mb-5">
+                <label for="serverInput" class="block text-[13.5px] text-[#333333] mb-1">
+                    Alamat server pemantauan
+                </label>
+                <input 
+                    type="text" 
+                    id="serverInput" 
+                    value="gaada sih" 
+                    disabled 
+                    class="material-input mb-3"
+                    autocomplete="off"
+                />
+                
+                <!-- Tombol Simpan & Ubah -->
+                <div class="grid grid-cols-2 gap-3 mb-2.5">
+                    <button 
+                        id="btnSimpanServer" 
+                        type="button" 
+                        disabled 
+                        class="xambro-btn xambro-btn-disabled py-2.5 px-4 text-center"
+                    >
+                        Simpan
+                    </button>
+                    <button 
+                        id="btnUbahServer" 
+                        type="button" 
+                        class="xambro-btn xambro-btn-active py-2.5 px-4 text-center"
+                    >
+                        Ubah
+                    </button>
                 </div>
 
-                <button 
-                    id="btnKonfirmasiUlang" 
-                    type="button" 
-                    class="xambro-btn xambro-btn-active w-full py-2.5 px-3 text-center text-[#262626]"
-                >
-                    Konfirmasi ulang (NIS lain / HP baru)
-                </button>
-            </div>
+                <!-- Status Koneksi Server (Warna Hijau) -->
+                <p id="serverStatusText" class="text-[12px] text-[#2E7D32] leading-relaxed">
+                    Tersambung ke server Xambruy di 
+                </p>
+            </section>
 
-        </section>
-
-        <!-- Bagian 3: Persyaratan Ujian -->
-        <section class="mb-6">
-            <div class="flex items-center justify-between mb-2.5">
-                <h2 class="text-[14px] font-normal text-[#333333]">
-                    Persyaratan ujian
-                </h2>
-                <button 
-                    id="btnCobaLagi" 
-                    type="button" 
-                    class="xambro-btn xambro-btn-active py-1.5 px-3 text-[12.5px] shrink-0"
-                >
-                    Coba lagi
-                </button>
-            </div>
-            
-            <!-- Daftar Persyaratan Terpenuhi -->
-            <div id="reqStatusContainer" class="text-[13px] text-[#2E7D32] leading-relaxed">
-                <ul class="space-y-1.5">
-                    <li class="flex items-start gap-1.5">
-                        <span class="shrink-0">•</span>
-                        <span>Koneksi WIFI/Seluler terhubung ✓</span>
-                    </li>
-                    <li class="flex items-start gap-1.5">
-                        <span class="shrink-0">•</span>
+            <!-- Bagian 2: Box Konfirmasi Instalasi -->
+            <section class="bg-[#EFEFEF] rounded-[4px] p-4 mb-6">
+                
+                <!-- Mode A: Form Input Manual Nama, NIS, dan Kelas -->
+                <div id="konfirmasiFormBox">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[13.5px] font-medium text-[#333333]">Konfirmasi Identitas Siswa</span>
+                        <span class="text-[11px] text-[#757575]">Isi data manual</span>
+                    </div>
+                    
+                    <div class="space-y-2.5 mb-3.5">
                         <div>
-                            <div>Halaman Web Simulasi Online ✓</div>
-                            <div id="webLoadTimestampText" class="text-[12px] text-[#4E6E50] break-all mt-0.5">
-                                (https://cbtsimsmasa.github.io/sim (...))
+                            <label for="inputNama" class="block text-[11.5px] text-[#555555]">Nama Lengkap</label>
+                            <input 
+                                type="text" 
+                                id="inputNama" 
+                                placeholder="Contoh: Jang Won-young" 
+                                class="material-input text-[14px]"
+                                autocomplete="off"
+                            />
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label for="inputNisKonfirmasi" class="block text-[11.5px] text-[#555555]">NIS</label>
+                                <input 
+                                    type="text" 
+                                    id="inputNisKonfirmasi" 
+                                    placeholder="hiasan aja sih, isi trsrh" 
+                                    class="material-input text-[14px]"
+                                    autocomplete="off"
+                                />
+                            </div>
+                            <div>
+                                <label for="inputKelas" class="block text-[11.5px] text-[#555555]">Kelas</label>
+                                <input 
+                                    type="text" 
+                                    id="inputKelas" 
+                                    placeholder="Contoh: XI F 29" 
+                                    class="material-input text-[14px]"
+                                    autocomplete="off"
+                                />
                             </div>
                         </div>
-                    </li>
-                    <li class="flex items-start gap-1.5">
-                        <span class="shrink-0">•</span>
-                        <span>Tab lain selain web simulasi ujian tertutup (latian doang bebas bos yahaha) ✓</span>
-                    </li>
-                    <li class="flex items-start gap-1.5">
-                        <span class="shrink-0">•</span>
-                        <span id="reqFullscreenText">Mode layar penuh (Fullscreen) aktif setelah klik Go ✓</span>
-                    </li>
-                </ul>
-            </div>
-        </section>
+                    </div>
 
-        <!-- Bagian 4: Input NIS & Tombol Go -->
-        <section>
-            <label for="nisMainInput" class="block text-[13.5px] text-[#333333] mb-1">
-                NIS
-            </label>
-            <input 
-                type="text" 
-                id="nisMainInput" 
-                placeholder="Masukkan NIS" 
-                class="material-input mb-4"
-                autocomplete="off"
-            />
-            
-            <button 
-                id="btnGo" 
-                type="button" 
-                class="xambro-btn xambro-btn-active w-full py-2.5 px-4 text-center"
-            >
-                Go
-            </button>
-        </section>
+                    <!-- Pesan error validasi ringan -->
+                    <p id="formErrorMsg" class="text-[12px] text-[#B71C1C] mb-2 hidden">
+                        Harap lengkapi Nama Lengkap dan Kelas terlebih dahulu.
+                    </p>
 
+                    <button 
+                        id="btnKonfirmasiSubmit" 
+                        type="button" 
+                        class="xambro-btn xambro-btn-active w-full py-2.5 px-4 text-center font-normal"
+                    >
+                        Konfirmasi instalasi
+                    </button>
+                </div>
+
+                <!-- Mode B: Tampilan Terkonfirmasi (Warna Hijau) -->
+                <div id="konfirmasiResultBox" class="hidden">
+                    <div class="text-[13.5px] text-[#2E7D32] leading-[1.45] mb-3.5">
+                        <div class="flex items-center gap-1.5 font-normal text-[#2E7D32]">
+                            <span class="text-[15px] font-bold text-[#2E7D32]">✓</span>
+                            <span>Instalasi terkonfirmasi</span>
+                        </div>
+                        <div id="confirmedIdentityText" class="uppercase text-[#2E7D32] mt-0.5 break-words">
+                            <!-- Diisi otomatis dari input user -->
+                        </div>
+                    </div>
+
+                    <button 
+                        id="btnKonfirmasiUlang" 
+                        type="button" 
+                        class="xambro-btn xambro-btn-active w-full py-2.5 px-3 text-center text-[#262626]"
+                    >
+                        Konfirmasi ulang (NIS lain / HP baru)
+                    </button>
+                </div>
+
+            </section>
+
+            <!-- Bagian 3: Persyaratan Ujian -->
+            <section class="mb-6">
+                <div class="flex items-center justify-between mb-2.5">
+                    <h2 class="text-[14px] font-normal text-[#333333]">
+                        Persyaratan ujian
+                    </h2>
+                    <button 
+                        id="btnCobaLagi" 
+                        type="button" 
+                        class="xambro-btn xambro-btn-active py-1.5 px-3 text-[12.5px] shrink-0"
+                    >
+                        Coba lagi
+                    </button>
+                </div>
+                
+                <!-- Daftar Persyaratan Terpenuhi -->
+                <div id="reqStatusContainer" class="text-[13px] text-[#2E7D32] leading-relaxed">
+                    <ul class="space-y-1.5">
+                        <li class="flex items-start gap-1.5">
+                            <span class="shrink-0">•</span>
+                            <span>Koneksi WIFI/Seluler terhubung ✓</span>
+                        </li>
+                        <li class="flex items-start gap-1.5">
+                            <span class="shrink-0">•</span>
+                            <div>
+                                <div>Halaman Web Simulasi Online ✓</div>
+                                <div id="webLoadTimestampText" class="text-[12px] text-[#4E6E50] break-all mt-0.5">
+                                    (https://cbtsimsmasa.github.io/sim (...))
+                                </div>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-1.5">
+                            <span class="shrink-0">•</span>
+                            <span>Tab lain selain web simulasi ujian tertutup (latian doang bebas bos yahaha) ✓</span>
+                        </li>
+                        <li class="flex items-start gap-1.5">
+                            <span class="shrink-0">•</span>
+                            <span id="reqFullscreenText">Mode layar penuh (Fullscreen) aktif setelah klik Go ✓</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Bagian 4: Input NIS & Tombol Go -->
+            <section>
+                <label for="nisMainInput" class="block text-[13.5px] text-[#333333] mb-1">
+                    NIS
+                </label>
+                <input 
+                    type="text" 
+                    id="nisMainInput" 
+                    placeholder="Masukkan NIS" 
+                    class="material-input mb-4"
+                    autocomplete="off"
+                />
+                
+                <button 
+                    id="btnGo" 
+                    type="button" 
+                    class="xambro-btn xambro-btn-active w-full py-2.5 px-4 text-center"
+                >
+                    Go
+                </button>
+            </section>
+
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -560,7 +569,7 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- HALAMAN 3: TAMPILAN FULLSCREEN SOAL         -->
+    <!-- HALAMAN 3: TAMPILAN SOAL (SETELAH LOGIN)   -->
     <!-- ========================================== -->
     <div id="examFullscreenOverlay" class="exam-frame-overlay hidden">
         <!-- Bar Kontrol Tipis di Atas -->
@@ -820,7 +829,7 @@
                 }, 600);
             });
 
-            // --- 4. Transisi Tombol Go -> Fullscreen + Halaman Bimasoft CBT ---
+            // --- 4. Transisi Tombol Go -> Fullscreen & Halaman Bimasoft CBT ---
             const xambruyScreen = document.getElementById('xambruyScreen');
             const bimasoftScreen = document.getElementById('bimasoftScreen');
             const btnGo = document.getElementById('btnGo');
@@ -834,7 +843,7 @@
             const btnBimasoftRefresh = document.getElementById('btnBimasoftRefresh');
             const btnBackToXambruy = document.getElementById('btnBackToXambruy');
 
-            // Elemen Overlay Fullscreen Soal
+            // Elemen Overlay Soal
             const examFullscreenOverlay = document.getElementById('examFullscreenOverlay');
             const examIframe = document.getElementById('examIframe');
             const examTitleBadge = document.getElementById('examTitleBadge');
@@ -847,8 +856,9 @@
 
             async function requestAppFullscreen() {
                 try {
-                    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-                        await document.documentElement.requestFullscreen();
+                    const targetEl = document.documentElement;
+                    if (!document.fullscreenElement && targetEl.requestFullscreen) {
+                        await targetEl.requestFullscreen();
                     }
                 } catch (err) {
                     // Abaikan jika browser/WebView menolak requestFullscreen otomatis
@@ -872,7 +882,6 @@
                     return;
                 }
 
-                // Aktifkan mode fullscreen tepat setelah tombol Go diklik
                 await requestAppFullscreen();
 
                 let userNama = inputNama.value.trim();
@@ -922,8 +931,8 @@
                 }, 450);
             });
 
-            // Tombol Login Bimasoft -> Buka soal di frame (tetap di browser & pertahankan fullscreen)
-            btnBimasoftLogin.addEventListener('click', async () => {
+            // Tombol Login Bimasoft -> Buka di Frame Tetap di Browser
+            btnBimasoftLogin.addEventListener('click', () => {
                 const uname = bimasoftUsername.value.trim();
                 const pass = bimasoftPassword.value.trim();
 
@@ -938,8 +947,6 @@
 
                 btnBimasoftLogin.textContent = 'Memuat soal...';
                 btnBimasoftLogin.disabled = true;
-
-                await requestAppFullscreen();
 
                 setTimeout(() => {
                     examTitleBadge.textContent = selectedLabel;
