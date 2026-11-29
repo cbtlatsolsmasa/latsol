@@ -16,7 +16,7 @@
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
-        /* Container menyerupai layar smartphone */
+        /* Container menyerupai layar smartphone + skala UI 110% khusus halaman Xambruy */
         .app-screen {
             background-color: #F7F7F7;
             min-height: 100vh;
@@ -26,6 +26,7 @@
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
             position: relative;
             overflow-x: hidden;
+            zoom: 1.1;
         }
         /* Input garis bawah ala Android Material Design klasik */
         .material-input {
@@ -367,7 +368,7 @@
                     </li>
                     <li class="flex items-start gap-1.5">
                         <span class="shrink-0">•</span>
-                        <span id="reqFullscreenText">Mode layar penuh (Fullscreen) aktif saat buka soal ✓</span>
+                        <span id="reqFullscreenText">Mode layar penuh (Fullscreen) aktif setelah klik Go ✓</span>
                     </li>
                 </ul>
             </div>
@@ -600,7 +601,7 @@
             <div id="iframeFallbackNotice" class="hidden absolute inset-x-4 bottom-4 bg-white/95 backdrop-blur border border-gray-300 rounded-lg p-3.5 shadow-lg text-[12px] text-[#333333]">
                 <p class="font-medium text-[#0B61B8] mb-1">Situs tujuan membatasi tampilan di dalam frame (iframe).</p>
                 <p class="text-[#555555] mb-2.5 leading-snug">
-                    Mode layar penuh sudah aktif di browser. Kamu bisa buka langsung link tujuannya lewat tombol di bawah ini:
+                    Kamu bisa buka langsung link tujuannya lewat tombol di bawah ini:
                 </p>
                 <div class="flex items-center gap-2">
                     <a 
@@ -796,7 +797,7 @@
                         </li>
                         <li class="flex items-start gap-1.5">
                             <span class="shrink-0">•</span>
-                            <span>Mode layar penuh (Fullscreen) ${fsActive ? 'sedang aktif' : 'aktif saat buka soal'} ✓</span>
+                            <span>Mode layar penuh (Fullscreen) ${fsActive ? 'sedang aktif' : 'aktif setelah klik Go'} ✓</span>
                         </li>
                     </ul>
                 `;
@@ -819,7 +820,7 @@
                 }, 600);
             });
 
-            // --- 4. Transisi Tombol Go -> Halaman Bimasoft CBT ---
+            // --- 4. Transisi Tombol Go -> Fullscreen + Halaman Bimasoft CBT ---
             const xambruyScreen = document.getElementById('xambruyScreen');
             const bimasoftScreen = document.getElementById('bimasoftScreen');
             const btnGo = document.getElementById('btnGo');
@@ -846,11 +847,8 @@
 
             async function requestAppFullscreen() {
                 try {
-                    const targetEl = examFullscreenOverlay.classList.contains('hidden')
-                        ? document.documentElement
-                        : examFullscreenOverlay;
-                    if (!document.fullscreenElement && targetEl.requestFullscreen) {
-                        await targetEl.requestFullscreen();
+                    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+                        await document.documentElement.requestFullscreen();
                     }
                 } catch (err) {
                     // Abaikan jika browser/WebView menolak requestFullscreen otomatis
@@ -867,12 +865,15 @@
                 }
             }
 
-            btnGo.addEventListener('click', () => {
+            btnGo.addEventListener('click', async () => {
                 const nisVal = nisMainInput.value.trim();
                 if (!nisVal) {
                     nisMainInput.focus();
                     return;
                 }
+
+                // Aktifkan mode fullscreen tepat setelah tombol Go diklik
+                await requestAppFullscreen();
 
                 let userNama = inputNama.value.trim();
                 const savedRaw = localStorage.getItem('xambro_student_data');
@@ -921,7 +922,7 @@
                 }, 450);
             });
 
-            // Tombol Login Bimasoft -> Masuk Fullscreen & Buka di Frame Tetap di Browser
+            // Tombol Login Bimasoft -> Buka soal di frame (tetap di browser & pertahankan fullscreen)
             btnBimasoftLogin.addEventListener('click', async () => {
                 const uname = bimasoftUsername.value.trim();
                 const pass = bimasoftPassword.value.trim();
