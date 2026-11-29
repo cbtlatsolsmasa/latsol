@@ -714,7 +714,7 @@
                             <div>
                                 <div>Halaman Web Simulasi Online ✓</div>
                                 <div class="text-[12px] text-[#4E6E50] break-all mt-0.5">
-                                    (https://cbtsimsmasa.github.io/sim ${loadTime})
+                                    (https://cbtsimsmasa.github.io/sim (${loadTime}))
                                 </div>
                             </div>
                         </li>
@@ -827,7 +827,8 @@
                 }
 
                 bimasoftLoginError.classList.add('hidden');
-                const targetUrl =
+                const targetUrl = bimasoftSoalSelect.value;
+
                 // Efek loading sebentar lalu redirect ke link tujuan
                 btnBimasoftLogin.textContent = 'Memuat soal...';
                 btnBimasoftLogin.disabled = true;
