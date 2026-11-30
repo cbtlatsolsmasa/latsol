@@ -595,7 +595,7 @@
             </div>
         </div>
 
-        <!-- Area Konten Soal (Iframe + Fallback Jika Diblokir X-Frame-Options) -->
+        <!-- Area Konten Soal (Iframe) -->
         <div class="relative flex-1 w-full h-full bg-[#F7F7F7]">
             <iframe 
                 id="examIframe" 
@@ -604,10 +604,6 @@
                 allowfullscreen
                 referrerpolicy="no-referrer-when-downgrade"
             ></iframe>
-
-            <!-- Panel Bantuan Jika Situs Tujuan Menolak Tampil di Iframe -->
-        
-            </div>
         </div>
     </div>
 
@@ -827,9 +823,6 @@
             const examStudentBadge = document.getElementById('examStudentBadge');
             const btnToggleFullScreenManual = document.getElementById('btnToggleFullScreenManual');
             const btnExitExamOverlay = document.getElementById('btnExitExamOverlay');
-            const iframeFallbackNotice = document.getElementById('iframeFallbackNotice');
-            const directExternalLink = document.getElementById('directExternalLink');
-            const btnHideFallbackNotice = document.getElementById('btnHideFallbackNotice');
 
             async function requestAppFullscreen() {
                 try {
@@ -928,20 +921,11 @@
                 setTimeout(() => {
                     examTitleBadge.textContent = selectedLabel;
                     examStudentBadge.textContent = `· ${uname}`;
-                    directExternalLink.href = targetUrl;
-                    iframeFallbackNotice.classList.add('hidden');
                     examIframe.src = targetUrl;
 
                     examFullscreenOverlay.classList.remove('hidden');
                     btnBimasoftLogin.textContent = 'Login';
                     btnBimasoftLogin.disabled = false;
-
-                    // Tampilkan tombol bantuan link langsung jika iframe diblokir oleh situs tujuan
-                    setTimeout(() => {
-                        if (!examFullscreenOverlay.classList.contains('hidden')) {
-                            iframeFallbackNotice.classList.remove('hidden');
-                        }
-                    }, 2500);
                 }, 400);
             });
 
@@ -953,14 +937,9 @@
                 }
             });
 
-            btnHideFallbackNotice.addEventListener('click', () => {
-                iframeFallbackNotice.classList.add('hidden');
-            });
-
             btnExitExamOverlay.addEventListener('click', async () => {
                 examFullscreenOverlay.classList.add('hidden');
                 examIframe.src = 'about:blank';
-                iframeFallbackNotice.classList.add('hidden');
                 await exitAppFullscreen();
             });
 
