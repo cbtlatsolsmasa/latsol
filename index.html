@@ -960,7 +960,14 @@
                     btnBimasoftLogin.disabled = false;
 
                     // Tampilkan tombol bantuan link langsung jika iframe diblokir oleh situs tujuan
-                
+                    setTimeout(() => {
+                        if (!examFullscreenOverlay.classList.contains('hidden')) {
+                            iframeFallbackNotice.classList.remove('hidden');
+                        }
+                    }, 2500);
+                }, 400);
+            });
+
             btnToggleFullScreenManual.addEventListener('click', async () => {
                 if (!document.fullscreenElement) {
                     await requestAppFullscreen();
