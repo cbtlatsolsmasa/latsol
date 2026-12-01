@@ -573,23 +573,31 @@
     <!-- ========================================== -->
     <div id="examFullscreenOverlay" class="exam-frame-overlay hidden">
         <!-- Bar Kontrol Tipis di Atas -->
-        <div class="bg-[#0B61B8] text-white px-3 py-2 flex items-center justify-between text-[12px] shrink-0">
-            <div class="truncate pr-2">
+        <div class="bg-[#0B61B8] text-white px-3 py-2 flex items-center justify-between text-[12px] shrink-0 gap-2">
+            <div class="truncate min-w-0">
                 <span id="examTitleBadge" class="font-medium">LATSOL SOSIOLOGI XI</span>
                 <span id="examStudentBadge" class="text-blue-100 ml-1.5"></span>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button 
+                    type="button" 
+                    id="btnRefreshExamFrame" 
+                    class="bg-[#F59E0B] hover:bg-[#D97706] text-white px-2.5 py-1 rounded text-[11px] font-medium transition"
+                    title="Muat ulang halaman soal"
+                >
+                    Refresh
+                </button>
                 <button 
                     type="button" 
                     id="btnToggleFullScreenManual" 
-                    class="bg-[#1876D1] hover:bg-[#125AA3] px-2.5 py-1 rounded text-[11px]"
+                    class="bg-[#1876D1] hover:bg-[#125AA3] px-2.5 py-1 rounded text-[11px] transition"
                 >
                     Layar Penuh
                 </button>
                 <button 
                     type="button" 
                     id="btnExitExamOverlay" 
-                    class="bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded text-[11px]"
+                    class="bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded text-[11px] transition"
                 >
                     Keluar
                 </button>
@@ -822,8 +830,11 @@
             const examIframe = document.getElementById('examIframe');
             const examTitleBadge = document.getElementById('examTitleBadge');
             const examStudentBadge = document.getElementById('examStudentBadge');
+            const btnRefreshExamFrame = document.getElementById('btnRefreshExamFrame');
             const btnToggleFullScreenManual = document.getElementById('btnToggleFullScreenManual');
             const btnExitExamOverlay = document.getElementById('btnExitExamOverlay');
+
+            let activeExamUrl = '';
 
             async function requestAppFullscreen() {
                 try {
@@ -920,6 +931,7 @@
                 btnBimasoftLogin.disabled = true;
 
                 setTimeout(() => {
+                    activeExamUrl = targetUrl;
                     examTitleBadge.textContent = selectedLabel;
                     examStudentBadge.textContent = `· ${uname}`;
                     examIframe.src = targetUrl;
@@ -928,6 +940,36 @@
                     btnBimasoftLogin.textContent = 'Login';
                     btnBimasoftLogin.disabled = false;
                 }, 400);
+            });
+
+            // Tombol Refresh di Bar Atas Halaman Soal
+            btnRefreshExamFrame.addEventListener('click', () => {
+                if (!activeExamUrl) return;
+
+                btnRefreshExamFrame.disabled = true;
+                btnRefreshExamFrame.textContent = 'Memuat...';
+
+                try {
+                    if (examIframe.contentWindow) {
+                        examIframe.contentWindow.location.reload();
+                    } else {
+                        examIframe.src = 'about:blank';
+                        setTimeout(() => {
+                            examIframe.src = activeExamUrl;
+                        }, 80);
+                    }
+                } catch (e) {
+                    // Fallback jika akses contentWindow diblokir cross-origin
+                    examIframe.src = 'about:blank';
+                    setTimeout(() => {
+                        examIframe.src = activeExamUrl;
+                    }, 80);
+                }
+
+                setTimeout(() => {
+                    btnRefreshExamFrame.disabled = false;
+                    btnRefreshExamFrame.textContent = 'Refresh';
+                }, 600);
             });
 
             btnToggleFullScreenManual.addEventListener('click', async () => {
@@ -941,6 +983,7 @@
             btnExitExamOverlay.addEventListener('click', async () => {
                 examFullscreenOverlay.classList.add('hidden');
                 examIframe.src = 'about:blank';
+                activeExamUrl = '';
                 await exitAppFullscreen();
             });
 
